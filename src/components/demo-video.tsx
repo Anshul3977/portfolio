@@ -33,7 +33,7 @@ export function DemoVideo({ src, poster, alt }: { src: string; poster: string; a
   return (
     <video
       ref={ref}
-      className="block aspect-video w-full bg-black object-cover"
+      className="media-img block aspect-video w-full bg-black object-cover"
       poster={near ? poster : undefined}
       muted
       loop

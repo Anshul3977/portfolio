@@ -52,45 +52,90 @@ body {
 @layer components {
 .btn-primary,
 .btn-ghost {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.45rem;
   border-radius: 999px;
   min-height: 3rem;
   padding: 0.75rem 1.2rem;
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.02em;
+  cursor: pointer;
   transition:
-    background-color 160ms ease,
-    color 160ms ease,
-    border-color 160ms ease,
-    transform 160ms ease;
+    background-color 180ms var(--ease-out, ease),
+    background-size 200ms var(--ease-out, ease),
+    color 180ms var(--ease-out, ease),
+    border-color 180ms var(--ease-out, ease),
+    box-shadow 160ms var(--ease-out, ease),
+    transform 140ms var(--ease-out, ease);
 }
 
 .btn-primary {
+  overflow: hidden;
   background: var(--accent);
   color: #1a1208;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.38);
+}
+
+.btn-primary::after,
+.btn-link.is-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 32%, rgb(255 255 255 / 0.34) 50%, transparent 68%);
+  transform: translateX(-130%);
+  transition: transform 220ms var(--ease-out, ease);
+}
+
+.btn-primary:hover::after,
+.btn-link.is-live:hover::after {
+  transform: translateX(130%);
 }
 
 .btn-primary:active,
 .btn-ghost:active,
 .btn-link:active {
   transform: scale(0.97);
+  transition-duration: 80ms;
 }
 
 .btn-primary:hover {
   background: var(--accent-soft);
 }
 
+.btn-primary:focus-visible,
+.btn-link.is-live:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
 .btn-ghost {
   border: 1px solid var(--line);
   color: var(--foreground);
+  background-color: transparent;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0 100%;
 }
 
 .btn-ghost:hover {
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
-  color: var(--accent-soft);
+  background-size: 100% 100%;
+  border-color: var(--accent);
+  color: #1a1208;
+}
+
+.btn-ghost:focus-visible,
+.btn-link:focus-visible,
+.footer-link:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 3px;
 }
 
 }
@@ -315,17 +360,37 @@ body {
 .nav-link::after {
   content: "";
   position: absolute;
-  left: 0.75rem;
-  right: 0.75rem;
-  bottom: 0;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.42rem;
   height: 1px;
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 300ms var(--ease-out);
+  transition: transform 180ms var(--ease-out);
 }
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link[aria-current="true"]::after {
   transform: scaleX(1);
+}
+.nav-mark {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.42rem;
+  height: 6px;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(var(--accent), var(--accent)) left bottom / 1.5px 6px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) right bottom / 1.5px 6px no-repeat;
+  transition: opacity 160ms var(--ease-out);
+}
+.nav-link[aria-current="true"] {
+  color: var(--foreground);
+}
+.nav-link[aria-current="true"] .nav-mark {
+  opacity: 1;
 }
 
 .link-underline {
@@ -339,6 +404,9 @@ body {
 
 /* project buttons */
 .btn-link {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -346,32 +414,58 @@ body {
   border: 1px solid var(--line);
   color: var(--foreground);
   font-weight: 500;
+  background-color: transparent;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0 100%;
   transition:
-    background-color 200ms ease,
-    border-color 200ms ease,
-    color 200ms ease,
-    transform 160ms ease;
+    background-color 180ms var(--ease-out),
+    background-size 200ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    transform 140ms var(--ease-out);
 }
 .btn-link:hover {
-  border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
-  color: var(--accent-soft);
-}
-.btn-link.is-live {
-  background: var(--accent);
+  background-size: 100% 100%;
   border-color: var(--accent);
   color: #1a1208;
 }
+.btn-link.is-live {
+  overflow: hidden;
+  background-image: none;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #1a1208;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.38);
+}
 .btn-link.is-live:hover {
-  background: var(--accent-soft);
+  background-color: var(--accent-soft);
+  background-size: auto;
   border-color: var(--accent-soft);
   color: #1a1208;
 }
+.btn-arrow,
 .btn-link-arrow {
   display: inline-block;
-  transition: transform 300ms var(--ease-out);
+  transition: transform 180ms var(--ease-out);
 }
-.btn-link:hover .btn-link-arrow {
-  transform: translate(2px, -2px);
+.btn-link:hover .btn-link-arrow,
+.group:hover .btn-arrow.is-ne,
+.footer-link:hover .btn-arrow.is-ne,
+.btn-primary:hover .btn-arrow.is-ne,
+.btn-ghost:hover .btn-arrow.is-ne {
+  transform: translate(3px, -3px);
+}
+.group:hover .btn-arrow.is-down,
+.btn-primary:hover .btn-arrow.is-down,
+.btn-ghost:hover .btn-arrow.is-down {
+  transform: translateY(3px);
+}
+.group:hover .btn-arrow.is-right,
+.btn-primary:hover .btn-arrow.is-right,
+.btn-ghost:hover .btn-arrow.is-right {
+  transform: translateX(3px);
 }
 
 /* project media: the detection box locks on when you hover the project */
@@ -402,24 +496,63 @@ body {
     linear-gradient(var(--c) 0 0) bottom right / var(--b) var(--l);
   background-repeat: no-repeat;
   opacity: 0;
-  transform: scale(1.06);
+  transform: scale(1.04);
   transition:
-    opacity 300ms ease,
-    transform 500ms var(--ease-out);
+    opacity 180ms ease,
+    transform 220ms var(--ease-out);
 }
 .media-img {
-  transition: transform 900ms var(--ease-out);
+  transition: transform 420ms var(--ease-out);
+}
+.detect-tick {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.4rem;
+  background: var(--accent);
+  color: #1a1208;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+.detect-tick::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(40deg) translate(-1px, -1px);
 }
 @media (hover: hover) {
-  .project:hover .media-frame {
+  .project:hover .media-frame,
+  .project:focus-within .media-frame {
     border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
   }
-  .project:hover .media-frame::after {
+  .project:hover .media-frame::after,
+  .project:focus-within .media-frame::after {
     opacity: 1;
     transform: none;
   }
-  .project:hover .media-img {
-    transform: scale(1.025);
+  .project:hover .media-img,
+  .project:focus-within .media-img {
+    transform: scale(1.035);
+  }
+  .project:hover .detect-tick,
+  .project:focus-within .detect-tick {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -437,11 +570,27 @@ body {
   background: var(--elevated);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 450ms var(--ease-out);
+  transition: transform 220ms var(--ease-out);
+}
+.row-tick {
+  position: absolute;
+  top: 0.7rem;
+  bottom: 0.7rem;
+  left: 0;
+  width: 1.5px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 180ms var(--ease-out);
+  pointer-events: none;
 }
 @media (hover: hover) {
   .row:hover::before {
     transform: scaleX(1);
+  }
+  .row:hover .row-tick,
+  .row:focus-within .row-tick {
+    transform: scaleY(1);
   }
 }
 
@@ -563,9 +712,16 @@ details.more[open]::details-content {
   }
   .media-frame::after,
   .media-img,
+  .detect-tick,
   .row::before,
+  .row-tick,
   .nav-link::after,
+  .nav-mark,
+  .btn-arrow,
   .btn-link-arrow,
+  .btn-primary::after,
+  .btn-link.is-live::after,
+  .copy-email-swap > span,
   details.more::details-content {
     transition: none !important;
   }
@@ -599,12 +755,15 @@ details.more[open]::details-content {
 /* featured project cards */
 .feature-card {
   background: var(--elevated);
-  transition: border-color 300ms ease, transform 300ms var(--ease-out);
+  transition: border-color 200ms ease, transform 200ms var(--ease-out);
 }
 @media (hover: hover) {
   .feature-card:hover {
     border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
     transform: translateY(-3px);
+  }
+  .feature-card.is-lead:hover {
+    transform: none;
   }
 }
 .feature-card .media-frame {
@@ -623,18 +782,35 @@ details.more-projects > summary {
 details.more-projects > summary::-webkit-details-marker {
   display: none;
 }
+details.more-projects > summary {
+  border-radius: 12px;
+  transition: color 180ms var(--ease-out);
+}
+details.more-projects > summary:hover .chev {
+  border-color: var(--accent);
+  color: var(--foreground);
+}
 details.more-projects .chev {
-  transition: transform 300ms var(--ease-out);
+  transition:
+    transform 200ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
 }
 details.more-projects[open] .chev {
-  transform: rotate(45deg);
+  transform: rotate(180deg);
+}
+details.more-projects > summary:active .chev {
+  transform: scale(0.94);
+}
+details.more-projects[open] > summary:active .chev {
+  transform: rotate(180deg) scale(0.94);
 }
 details.more-projects::details-content {
   block-size: 0;
   overflow: hidden;
   transition:
-    block-size 450ms var(--ease-out),
-    content-visibility 450ms allow-discrete;
+    block-size 260ms var(--ease-out),
+    content-visibility 260ms allow-discrete;
 }
 details.more-projects[open]::details-content {
   block-size: auto;
@@ -643,8 +819,13 @@ details.more-projects[open]::details-content {
   .metric-chip,
   .feature-card,
   details.more-projects .chev,
-  details.more-projects::details-content {
+  details.more-projects > summary,
+  details.more-projects::details-content,
+  .ambient,
+  .grain,
+  .footer-link {
     transition: none !important;
+    animation: none !important;
   }
 }
 .live-dot {
@@ -654,5 +835,90 @@ details.more-projects[open]::details-content {
 @media (prefers-reduced-motion: reduce) {
   .live-dot {
     animation: none !important;
+  }
+}
+
+/* hero: slow warm field + grain, behind the vision canvas. No extra requests. */
+.ambient {
+  background:
+    radial-gradient(46% 40% at 74% 18%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 68%),
+    radial-gradient(40% 46% at 14% 82%, color-mix(in srgb, #6a4322 24%, transparent), transparent 70%),
+    radial-gradient(28% 26% at 52% 52%, color-mix(in srgb, var(--accent-soft) 9%, transparent), transparent 72%);
+  animation: ambient-drift 26s ease-in-out infinite alternate;
+}
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(1.08);
+  }
+  to {
+    transform: translate3d(1.5%, 1%, 0) scale(1.14);
+  }
+}
+.grain {
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 140px 140px;
+  animation: grain-shift 22s ease-in-out infinite alternate;
+}
+@keyframes grain-shift {
+  from { background-position: 0 0; }
+  to { background-position: 36px -24px; }
+}
+
+.copy-email-swap {
+  display: grid;
+  place-items: center;
+}
+.copy-email-swap > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity 140ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+.copy-email-swap > .is-hidden {
+  opacity: 0;
+  transform: translateY(0.35rem);
+}
+.copy-email.is-copied,
+.copy-email.is-copied:hover {
+  background-size: 0 100%;
+  border-color: var(--accent);
+  color: var(--accent-soft);
+}
+
+.footer-link {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  color: var(--foreground);
+  cursor: pointer;
+}
+.footer-link .footer-value {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition:
+    background-size 180ms var(--ease-out),
+    color 160ms ease;
+}
+.footer-link:hover .footer-value {
+  background-size: 100% 1px;
+  color: var(--accent-soft);
+}
+.row:focus-within::before {
+  transform: scaleX(1);
+}
+.row:focus-within .row-tick {
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient,
+  .grain {
+    animation: none !important;
+  }
+  .ambient {
+    transform: scale(1.08);
   }
 }

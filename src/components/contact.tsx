@@ -29,15 +29,25 @@ export function Contact() {
 
         <BlurFade delay={0.1}>
           <div className="mt-10 flex flex-wrap items-center gap-3">
-            <Magnet>
-              <a href={site.links.email} className="btn-primary max-w-full px-6! py-3.5! text-center text-base! break-all">
+            <Magnet strength={0.22}>
+              <a href={site.links.email} className="btn-primary group max-w-full px-6! py-3.5! text-center text-base! break-all">
                 {site.email}
+                <span aria-hidden="true" className="btn-arrow is-ne shrink-0">
+                  ↗
+                </span>
               </a>
             </Magnet>
-            <CopyEmail email={site.email} />
-            <a href={site.resumes.ai} target="_blank" rel="noopener" className="btn-ghost">
-              Download resume
-            </a>
+            <Magnet strength={0.16}>
+              <CopyEmail email={site.email} />
+            </Magnet>
+            <Magnet strength={0.16}>
+              <a href={site.resumes.ai} target="_blank" rel="noopener" className="btn-ghost group">
+                Download resume
+                <span aria-hidden="true" className="btn-arrow is-down">
+                  ↓
+                </span>
+              </a>
+            </Magnet>
           </div>
         </BlurFade>
 
@@ -52,9 +62,11 @@ export function Contact() {
                   className="group block min-h-12 px-4 py-6 transition-colors hover:bg-elevated sm:px-6"
                 >
                   <span className="font-mono text-xs text-muted">{item.label}</span>
-                  <span className="mt-2 flex items-center justify-between gap-2 truncate text-foreground transition-colors group-hover:text-accent-soft">
+                  <span className="mt-2 flex items-center justify-between gap-2 truncate text-foreground transition-colors duration-150 group-hover:text-accent-soft">
                     {item.value}
-                    <span aria-hidden="true" className="text-accent">↗</span>
+                    <span aria-hidden="true" className="btn-arrow is-ne text-accent">
+                      ↗
+                    </span>
                   </span>
                 </a>
               </li>

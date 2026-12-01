@@ -20,19 +20,22 @@ export function InProgress({ project }: { project: MoreProject }) {
 export function MoreWork({ projects }: { projects: MoreProject[] }) {
   return (
     <details className="more-projects group border-y border-line">
-      <summary className="flex cursor-pointer select-none items-center justify-between gap-4 py-5">
+      <summary className="flex select-none items-center justify-between gap-4 rounded-xl py-5 outline-offset-4">
         <span className="min-w-0">
           <span className="font-serif text-3xl leading-none tracking-tight">More projects</span>
           <span className="mt-1 block font-mono text-xs text-muted sm:mt-0 sm:ml-3 sm:inline">{projects.length} smaller builds</span>
         </span>
-        <span className="chev inline-grid h-12 w-12 place-items-center rounded-full border border-line text-lg leading-none text-accent-soft" aria-hidden="true">
-          +
+        <span className="chev inline-grid h-12 w-12 place-items-center rounded-full border border-line text-accent-soft" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 5.25 7 9l4-3.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </span>
       </summary>
       <ul className="pb-4">
         {projects.map((project) => (
           <li key={project.slug}>
-            <article id={project.slug} className="row grid grid-cols-1 gap-x-6 gap-y-2 border-t border-line py-4 md:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_auto] md:items-center">
+            <article id={project.slug} className="row grid grid-cols-1 gap-x-6 gap-y-2 border-t border-line py-4 pl-3 md:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_auto] md:items-center">
+              <span className="row-tick" aria-hidden="true" />
               <div>
                 <h3 className="text-base font-medium text-foreground">{project.title}</h3>
                 <p className={`mt-0.5 font-mono text-xs ${/^(Prototype|In progress)/.test(project.tag) ? "text-accent-soft" : "text-muted"}`}>
