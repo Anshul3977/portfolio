@@ -1,5 +1,6 @@
 import { site, skillGroups } from "../../content/site";
 import { BlurFade } from "@/components/blur-fade";
+import { Magnet } from "@/components/magnet";
 import { CountUp } from "@/components/count-up";
 import { SectionHeading } from "@/components/section-heading";
 
@@ -66,18 +67,22 @@ export function Resume() {
             <p className="font-serif text-3xl leading-tight text-foreground">Want the one-page version?</p>
             <p className="mt-2 text-sm text-muted">Two PDFs, depending on the role you&apos;re hiring for.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={site.resumes.ai} target="_blank" rel="noopener" className="btn-primary group gap-2">
-                AI engineering resume
-                <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-y-0.5">
-                  ↓
-                </span>
-              </a>
-              <a href={site.resumes.fullstack} target="_blank" rel="noopener" className="btn-ghost group gap-2">
-                Full-stack resume
-                <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-y-0.5">
-                  ↓
-                </span>
-              </a>
+              <Magnet strength={0.18}>
+                <a href={site.resumes.ai} target="_blank" rel="noopener" className="btn-primary group">
+                  AI engineering resume
+                  <span aria-hidden="true" className="btn-arrow is-down">
+                    ↓
+                  </span>
+                </a>
+              </Magnet>
+              <Magnet strength={0.16}>
+                <a href={site.resumes.fullstack} target="_blank" rel="noopener" className="btn-ghost group">
+                  Full-stack resume
+                  <span aria-hidden="true" className="btn-arrow is-down">
+                    ↓
+                  </span>
+                </a>
+              </Magnet>
             </div>
           </div>
         </BlurFade>

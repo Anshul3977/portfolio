@@ -2,6 +2,7 @@ import { getGitHub } from "@/lib/github";
 import { site } from "../../content/site";
 import { SectionHeading } from "@/components/section-heading";
 import { BlurFade } from "@/components/blur-fade";
+import { Magnet } from "@/components/magnet";
 import { ContributionGraph } from "@/components/contribution-graph";
 
 const LEVELS = ["#1b1713", "#4a2f17", "#7d4c1f", "#b46c2d", "#e2b075"];
@@ -27,14 +28,14 @@ export async function GitHubSection() {
         id="github-heading"
         kicker="GitHub"
         aside={
-          <a
-            href={site.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost gap-2"
-          >
-            @{site.links.githubHandle} <span aria-hidden="true">↗</span>
-          </a>
+          <Magnet strength={0.16}>
+            <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="btn-ghost group">
+              @{site.links.githubHandle}
+              <span aria-hidden="true" className="btn-arrow is-ne">
+                ↗
+              </span>
+            </a>
+          </Magnet>
         }
       >
         Recent activity

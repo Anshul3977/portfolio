@@ -21,6 +21,8 @@ export function Hero() {
       className="relative isolate flex min-h-[calc(100svh-3.5rem)] flex-col overflow-hidden"
     >
       <div className="absolute inset-0 -z-10">
+        <div className="ambient pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="grain pointer-events-none absolute inset-0" aria-hidden="true" />
         <VisionField />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_0%_60%,var(--background)_28%,transparent_72%)] max-lg:bg-[linear-gradient(180deg,transparent_0%,transparent_18%,color-mix(in_srgb,var(--background)_90%,transparent)_26%,color-mix(in_srgb,var(--background)_90%,transparent)_82%,transparent_88%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-background" />
@@ -49,18 +51,23 @@ export function Hero() {
           {site.oneLiner}
         </p>
 
-        <div className="rise mt-10 flex flex-wrap items-center gap-3 [animation-delay:640ms]">
-          <Magnet>
-            <a href="#work" className="btn-primary">
+        <div className="rise mt-10 flex flex-wrap items-center gap-x-3 gap-y-3 [animation-delay:640ms]">
+          <Magnet strength={0.26}>
+            <a href="#work" className="btn-primary group px-5">
               See my projects
+              <span aria-hidden="true" className="btn-arrow is-right">
+                →
+              </span>
             </a>
           </Magnet>
-          <a href={site.resumes.ai} target="_blank" rel="noopener" className="btn-ghost group gap-2">
-            Download resume
-            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-y-0.5">
-              ↓
-            </span>
-          </a>
+          <Magnet strength={0.18}>
+            <a href={site.resumes.ai} target="_blank" rel="noopener" className="btn-ghost group">
+              Download resume
+              <span aria-hidden="true" className="btn-arrow is-down">
+                ↓
+              </span>
+            </a>
+          </Magnet>
         </div>
 
         <dl className="rise mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted [animation-delay:760ms]">

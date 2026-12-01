@@ -110,11 +110,14 @@ export const selectedWork: CaseStudy[] = [
       { value: "0.611", label: "mAP50 on the D-Fire test set" },
     ],
     stack: ["Python", "YOLOv8", "ONNX Runtime", "FastAPI", "OpenCV", "Twilio"],
+    live: "https://fire-vision-demo.onrender.com",
     links: [
+      { label: "Live", href: "https://fire-vision-demo.onrender.com" },
       { label: "Live", href: "https://huggingface.co/spaces/ANSHUL3977/fire-vision-demo" },
       { label: "API", href: "https://fire-vision-anshul.vercel.app/docs" },
       { label: "GitHub", href: "https://github.com/Anshul3977/Fire-Vision" },
     ],
+    note: "Free Render tier: the service sleeps after 15 minutes",
     details: {
       problem: "Forest-fire footage is hard to watch at scale. Responders need detection, spread direction and alerts, not only a box.",
       built: "A FastAPI service with ONNX Runtime for photos and clips, an in-browser demo, and the original Flask app that tracks spread with optical flow and plots burned area and smoke direction.",
@@ -188,6 +191,17 @@ export const selectedWork: CaseStudy[] = [
 
 export const moreWork: MoreProject[] = [
   {
+    slug: "issue-tracker-api",
+    title: "Issue Tracker API",
+    tag: "Backend",
+    summary:
+      "Async FastAPI tracker for workspaces, projects, issues and comments. Redis caches reads, WebSockets publish live events across workers, and a composite Postgres index serves the list query.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "WebSockets"],
+    links: [{ label: "GitHub", href: "https://github.com/Anshul3977/issue-tracker-api" }],
+    live: "https://issue-tracker-api-29pv.onrender.com",
+    note: "Free Render tier: the first request after idle can take about a minute.",
+  },
+  {
     slug: "yolov8-detection-api",
     title: "YOLOv8 Detection API",
     tag: "Computer vision",
@@ -240,6 +254,7 @@ export const moreWork: MoreProject[] = [
       "Loan eligibility API: credit score from past loans, EMI capped at half the salary, rate slabs. Excel imports run as Celery jobs.",
     stack: ["Django", "DRF", "PostgreSQL", "Celery", "Redis", "Docker"],
     links: [{ label: "GitHub", href: "https://github.com/Anshul3977/credit-approval-system" }],
+    live: "https://credit-approval-api-e0a8.onrender.com",
   },
   {
     slug: "prooflens-ai",
